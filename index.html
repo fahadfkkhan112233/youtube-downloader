@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Website</title>
+</head>
+<body>
+    <h1>میری ویڈیو ویب سائٹ</h1>
+    
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="ویڈیو کا نام" required>
+        <input type="text" name="link" placeholder="ویڈیو کا لنک" required>
+        <button type="submit">Add کریں</button>
+    </form>
+
+    <h2>ویڈیوز:</h2>
+    {% for video in videos %}
+        <p><b>{{ video.name }}</b> - <a href="{{ video.link }}" target="_blank">دیکھیں</a></p>
+    {% else %}
+        <p>ابھی کوئی ویڈیو نہیں ہے</p>
+    {% endfor %}
+</body>
+</html>
